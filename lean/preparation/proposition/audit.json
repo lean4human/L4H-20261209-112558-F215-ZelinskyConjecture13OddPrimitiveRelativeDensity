@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty prime factorization could contribute only n = 1 under the positive convention. Since σ(1)=1, it contributes nothing to B∩C_O under either convention.",
+      "clause": "radical-component-condition",
+      "conclusion": "The predicate selects B for the numerator, so membership requires all components to satisfy the stated strict bound.",
+      "definitions": "For n at least two, n.primeFactors lists the distinct prime divisors and n.factorization p is v_p(n). Their finite product is rad(n).",
+      "dependencies": "Section 1 defines the radical and exponents. Section 3 defines B. Mathlib supplies Nat.primeFactors and Nat.factorization.",
+      "hypotheses": "The set uses the factorization range n ≥ 2. Each component has exponent v_p(n)+1 and strict upper bound 2 rad(n).",
+      "nonvacuity": "The paper's example 105 lies in B, and the odd primitive non-deficient example 945 lies in B∩C_O.",
+      "quantifiers": "For each eligible n, membership requires the strict inequality for every prime factor. Section 3 uses this universal quantifier in the definition of B.",
+      "scope_and_credit": "Zelinsky defines B in §3, p. 9. Conjecture 1 on p. 2 asks for existence of a qualifying component and is a separate claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality case σ(n)=2n is permitted for n. Cutoffs count only positive integers, and the final oddness predicate also excludes zero.",
+      "clause": "odd-primitive-non-deficiency",
+      "conclusion": "The resulting family C_O is used in both the numerator's intersection and the denominator, exactly as displayed in Conjecture 13.",
+      "definitions": "ArithmeticFunction.sigma 1 sums positive divisors. Over the reals, the negation of σ(n)<2n is equivalent to σ(n)≥2n.",
+      "dependencies": "Section 1, p. 1 supplies the divisor sum and primitive non-deficiency. Section 3, p. 9 supplies the odd subfamily C_O.",
+      "hypotheses": "The target imposes oddness and non-deficiency. Each positive proper divisor must be strictly deficient, and d=n is excluded by d<n.",
+      "nonvacuity": "The odd integer 945 has σ(945)=1920>1890. Every positive proper divisor is deficient, as follows by checking all such divisors.",
+      "quantifiers": "The condition on divisors ranges over every positive divisor in Nat.divisors with d < n. The final set comprehension selects all odd qualifying n.",
+      "scope_and_credit": "The oddness restriction is Zelinsky's C_O in §3. The paper defines it as a subfamily of all primitive non-deficient integers C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero the interval is empty. At a real cutoff x≥1 the same positive integers are counted with natural cutoff floor(x).",
+      "clause": "inclusive-counts",
+      "conclusion": "Each eligible member contributes one to the integer count. The two counts are subsequently coerced to real numbers for the ratio.",
+      "definitions": "The cardinality of the filtered Finset.Icc 1 X is exactly the number of positive members of S at most X.",
+      "dependencies": "The formula for S(x) is given in §3, p. 9. Finset.Icc, Finset.filter and Finset.card implement its finite count.",
+      "hypotheses": "Every counted integer is positive and bounded above by X. The use of classical membership decides the filter for arbitrary sets.",
+      "nonvacuity": "The count at X=945 includes 945 itself in the denominator and numerator because the interval includes its upper endpoint.",
+      "quantifiers": "For any set S used in the ratio and each natural cutoff X, membership is counted over all integers in the inclusive interval from 1 to X.",
+      "scope_and_credit": "Both counts use Zelinsky's definition on p. 9, applied to B∩C_O and C_O respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real ratio agrees with the natural-cutoff ratio at floor(x) for x≥945, and floor(x) tends to infinity. Natural cutoffs also occur among the real cutoffs.",
+      "clause": "zero-relative-limit",
+      "conclusion": "Filter.Tendsto to 𝓝 0 states the printed zero limit. The formal disproof separately establishes the negation using the limit one for the same ratio.",
+      "definitions": "The ratio has the inclusive count of B∩C_O above the inclusive count of C_O, with division in the real numbers.",
+      "dependencies": "The statement is Conjecture 13 on p. 9. Mathlib supplies the atTop filter and real neighborhood filter used to express the limit.",
+      "hypotheses": "The source ratio is defined on an interval extending to infinity since 945 belongs to C_O. No further restriction on the odd primitive family occurs in the paper.",
+      "nonvacuity": "The monotone count C_O(X) is at least one for X≥945, so the initial zero denominators under total Lean division cannot affect the limit.",
+      "quantifiers": "The only asymptotic variable is the cutoff X tending to infinity. The final application fixes the family to every odd primitive non-deficient integer.",
+      "scope_and_credit": "Zelinsky posed the zero limit on p. 9. Conjecture 12 uses denominator B(x), and Conjecture 15 has a universal quantifier over nonempty finite prime sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking M={2} in Conjecture 15 yields the scope of Conjecture 13 because C_{ {2} } equals C_O. The printed Conjecture 15 ranges over every nonempty finite M.",
+      "clause": "paper-and-proof-attribution",
+      "conclusion": "Zelinsky states the zero limit as a conjecture. TrureTuring's separate theorem result proves the negation using the limit one and uniqueness of limits.",
+      "definitions": "The versioned preprint defines B, C_O and S(x) on the displayed conjecture's page, with primitive non-deficiency and the radical introduced on p. 1.",
+      "dependencies": "The source attribution comes from the archived v5 PDF. The proof attribution comes from the archived pinned TrureTuring module at lines 27–53.",
+      "hypotheses": "In the cited preprint, Conjecture 13 imposes precisely the odd primitive domain and the component condition expressed in the definitions.",
+      "nonvacuity": "An explicit element 945 shows the odd primitive domain is inhabited and makes the relative ratio well defined eventually.",
+      "quantifiers": "The printed conjecture fixes C_O as a single family and takes the limit over all sufficiently large cutoffs without a finite-prime-set parameter.",
+      "scope_and_credit": "The frozen target registers Joshua Zelinsky's conjecture as stated in §3 of arXiv:2005.12115v5. TrureTuring contributors receive credit for the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ff08c5fbd6d8db691c3faef100cee7f3e81998e6bf65ac8d9d936c503ddce1e",
+  "repository": "lean4human/L4H-20261209-112558-F215-ZelinskyConjecture13OddPrimitiveRelativeDensity",
+  "reviewer_operation": "site-review-hvzLIwFxcJxA3hbUdPfejwTBJaL2vZDbRTRvyniFit4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived v5 preprint names Joshua Zelinsky on p. 1 and supplies the divisor sum, radical and primitive non-deficiency there. Section 3 on p. 9 specifies the strict component inequality for every prime factor, the odd primitive family, the inclusive count and the zero limit with C_O in the denominator. Each part is present in the frozen README and Lean target. Flooring identifies the natural and real cutoff limits, and 945 supplies eventual positive denominator. The published conjecture remains the target, with the later refutation credited to the pinned TrureTuring declaration.",
+  "source_digest": "8f03d1a8f5bd2c5981e5502afe8049ed7434a3fd651a4dd737cebbb767b538b4",
+  "target_id": "proposition"
+}

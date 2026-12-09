@@ -24,6 +24,30 @@
           "value": "这个比值衡量奇本原非亏数中每个素数幂项都满足根基严格上界的整数所占比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded by the counting interval, and one is deficient. Any empty-factorization convention for B at one and the initial zero denominators have no effect on this relative limit. The interval includes its upper endpoint.",
+        "correspondence": {
+          "conclusion": "The ratio of the two counts converges to zero as the cutoff tends to infinity.",
+          "correspondence": "Lean uses natural cutoffs and real division. For large real cutoffs the same ratio is obtained by flooring, and 945 ensures the denominator is positive on a tail.",
+          "definitions": "Section 1 defines the divisor sum, radical and primitive non-deficiency. Section 3 defines B by the strict bound for every prime factor, C_O by oddness and S(x) by the inclusive count.",
+          "hypotheses": "The counted objects are positive integers. The denominator uses all odd primitive non-deficient integers, and the numerator further requires every prime-power term to satisfy the strict bound.",
+          "reviewer": "site-review-hvzLIwFxcJxA3hbUdPfejwTBJaL2vZDbRTRvyniFit4",
+          "scope": "This target covers the entire printed Conjecture 13, the odd case with denominator C_O(x). Conjecture 11 uses all primitive non-deficient integers, and Conjecture 15 states a universal generalization.",
+          "source_statement": "Conjecture 13 of arXiv:2005.12115v5, §3, printed and PDF p. 9, asserts the zero limit of (B∩C_O)(x)/C_O(x)."
+        },
+        "dependencies": "The frozen target uses Mathlib factorization, divisor sums, Finset cardinality and filters. The solution cites the archived TrureTuring result at the full revision 535a61d9363636db5c5fc9d172ae6101e76f057a.",
+        "domains": "Positive integers, their positive proper divisors and distinct prime factors, inclusive natural cutoffs, and a real-valued limit.",
+        "evidence": {
+          "audit_sha256": "cd986b14056087b8f4a3af905ceac6691b95f85de04a32142086bfc043357159",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ff08c5fbd6d8db691c3faef100cee7f3e81998e6bf65ac8d9d936c503ddce1e"
+        },
+        "nonvacuity": "The integer 945 belongs to B∩C_O. Hence both counts are positive for every cutoff at least 945.",
+        "preparer": "site-publication-83a452b37417d131dd2ced4994f3fdf8b2850de2",
+        "reviewer": "site-review-hvzLIwFxcJxA3hbUdPfejwTBJaL2vZDbRTRvyniFit4",
+        "source_sha256": "8f03d1a8f5bd2c5981e5502afe8049ed7434a3fd651a4dd737cebbb767b538b4",
+        "target_digest": "31b0317cfed74eb5078de7b23eb19ff9a8827516b3984015f994f0710a1f1761"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "83a452b37417d131dd2ced4994f3fdf8b2850de2",
         "sha256": "8f03d1a8f5bd2c5981e5502afe8049ed7434a3fd651a4dd737cebbb767b538b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31b0317cfed74eb5078de7b23eb19ff9a8827516b3984015f994f0710a1f1761"
     }
   }
